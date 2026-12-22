@@ -70,11 +70,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func updateStatusItem() {
         guard let button = statusItem.button else { return }
-        let waiting = catcher.waitingID != nil
-        button.image = NSImage(systemSymbolName: waiting ? "link" : "checklist",
-                               accessibilityDescription: waiting ? "Daylist, waiting for a link" : "Daylist")
-        let open = store.book.openCount(on: store.currentDay)
-        button.title = preferences.showsCount && open > 0 ? " \(open)" : ""
+        StatusIcon(summary: store.todaySummary, isWaitingForLink: catcher.waitingID != nil,
+                   showsCount: preferences.showsCount).apply(to: button)
     }
 
     @objc private func statusItemClicked() {

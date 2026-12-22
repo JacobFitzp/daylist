@@ -55,6 +55,9 @@ final class TaskStore: ObservableObject {
     /// Today, or the next day with a list when today has none.
     var currentDay: Day { schedule.firstIncluded(onOrAfter: today) }
 
+    /// What is left today. A day without a list has nothing to do.
+    var todaySummary: DaySummary { schedule.includes(today) ? book.summary(on: today) : DaySummary() }
+
     func goToToday() { selectedDay = currentDay }
     func goToNextDay() { selectedDay = schedule.next(after: selectedDay) }
     func goToPreviousDay() { selectedDay = schedule.previous(before: selectedDay) }

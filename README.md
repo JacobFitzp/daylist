@@ -20,6 +20,7 @@ Move `build/Daylist.app` to `/Applications` before turning on "Open at login".
 
 ## Use
 
+- The menu bar icon is a tick when today is clear and a list when tasks are left. An orange star means one of them is important.
 - Type in **New Task** and press Return.
 - Click a task's text to edit it. Return saves and Escape reverts.
 - The star keeps a task at the top. Drag a task to reorder it among the starred or unstarred tasks.

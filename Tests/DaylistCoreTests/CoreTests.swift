@@ -115,6 +115,18 @@ final class TaskBookTests: XCTestCase {
         XCTAssertEqual(b, once)
     }
 
+    func testSummaryCountsOnlyUnfinishedTasksThatDay() {
+        var b = book("a", "S", starred: ["S"])
+        let later = b.add("later", on: tuesday.adding(1))!
+        b.toggleStar(later.id)
+        XCTAssertEqual(b.summary(on: tuesday), DaySummary(openCount: 2, hasImportant: true))
+        b.toggleDone(id(b, "S"))
+        XCTAssertEqual(b.summary(on: tuesday), DaySummary(openCount: 1, hasImportant: false))
+        b.toggleDone(id(b, "a"))
+        XCTAssertEqual(b.summary(on: tuesday), DaySummary())
+        XCTAssertEqual(b.summary(on: tuesday.adding(1)), DaySummary(openCount: 1, hasImportant: true))
+    }
+
     func testOpenCountSkipsDone() {
         var b = book("a", "b")
         b.toggleDone(id(b, "a"))

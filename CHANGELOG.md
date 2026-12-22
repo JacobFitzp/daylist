@@ -11,6 +11,7 @@ The first release.
 ### Added
 
 - A menu bar list for each day, with a week strip to move between days.
+- A menu bar icon that shows a tick when today is clear, a list when tasks are left, and an orange star when any of them is important.
 - Editing a task in place by clicking its text.
 - Starring important tasks, which stay above the rest.
 - Dragging tasks to reorder them within the starred or unstarred group.

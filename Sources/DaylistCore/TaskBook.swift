@@ -19,6 +19,18 @@ public struct TaskItem: Identifiable, Codable, Equatable {
     }
 }
 
+/// What is left to do on one day.
+public struct DaySummary: Equatable {
+    public var openCount = 0
+    /// True when at least one unfinished task is starred.
+    public var hasImportant = false
+
+    public init(openCount: Int = 0, hasImportant: Bool = false) {
+        self.openCount = openCount
+        self.hasImportant = hasImportant
+    }
+}
+
 /// Every task, in the user's own order. Starred tasks are lifted to the top only when a day
 /// is read, so removing a star puts the task back where it was.
 public struct TaskBook: Codable, Equatable {
@@ -33,6 +45,11 @@ public struct TaskBook: Codable, Equatable {
 
     public func openCount(on day: Day) -> Int {
         tasks.reduce(0) { $0 + ($1.day == day && !$1.isDone ? 1 : 0) }
+    }
+
+    public func summary(on day: Day) -> DaySummary {
+        let open = tasks.filter { $0.day == day && !$0.isDone }
+        return DaySummary(openCount: open.count, hasImportant: open.contains(where: \.isStarred))
     }
 
     public subscript(id: UUID) -> TaskItem? { tasks.first { $0.id == id } }
