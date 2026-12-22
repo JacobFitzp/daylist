@@ -40,7 +40,7 @@ The clipboard is read only between clicking a link icon and getting a link, for 
 ## Tests and releases
 
 Every push to `main` and every pull request runs the tests, builds the app and checks that it starts.
-To publish a release, push a version tag:
+To publish a release, move the Unreleased notes in [CHANGELOG.md](CHANGELOG.md) under the new version, then push its tag:
 
 ```bash
 git tag v0.1.0
